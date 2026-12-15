@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block isi %}
+<form method="post" class="kotak"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label>Judul<input name="judul" maxlength="120" required value="{{ p.judul if p }}"></label>
+<label>Kategori<select name="kategori">{% for k in ['Akademik','Kemahasiswaan','Beasiswa','Umum'] %}<option {{ 'selected' if p and p.kategori==k }}>{{ k }}</option>{% endfor %}</select></label>
+<label>Isi<textarea name="isi" rows="6" maxlength="2000" required>{{ p.isi if p }}</textarea></label>
+<button>Simpan</button></form>
+{% endblock %}

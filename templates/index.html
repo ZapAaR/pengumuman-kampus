@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block isi %}
+<form><input name="q" value="{{ q }}" placeholder="Cari pengumuman, lalu tekan Enter"></form>
+{% for p in rows %}<article><h2>{{ p.judul }}</h2><small>{{ p.kategori }}, {{ p.dibuat }}</small><p>{{ p.isi }}</p></article>
+{% else %}<p>Belum ada pengumuman yang cocok.</p>{% endfor %}
+{% endblock %}

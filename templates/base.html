@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pengumuman Kampus</title>
+<style>
+:root{--biru:#17356b;--kuning:#ffd23f;--latar:#eef1f6;--teks:#172033}
+*{box-sizing:border-box}body{margin:0;background:var(--latar);color:var(--teks);font:16px/1.6 system-ui,sans-serif}
+header{background:var(--biru);color:#fff;border-bottom:6px solid var(--kuning);padding:14px 20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+header b{font-size:1.3rem;margin-right:auto}header a{color:#fff}
+main{max-width:720px;margin:24px auto;padding:0 16px}
+article,.kotak{background:#fff;padding:16px 20px;margin-bottom:14px;border-radius:6px}
+article{border-left:5px solid var(--biru)}article h2{margin:0;font-size:1.15rem}small{color:#5b6478}
+input,select,textarea{width:100%;padding:9px;margin:4px 0 12px;font:inherit;border:1px solid #aab3c5;border-radius:4px}
+button{background:var(--biru);color:#fff;border:0;border-radius:4px;padding:8px 16px;font:inherit;cursor:pointer}
+.pesan{background:var(--kuning);padding:10px 16px;border-radius:4px}form.sebaris{display:inline}
+</style></head><body>
+<header><b>Pengumuman Kampus</b>
+{% if g.user %}<a href="/">Beranda</a>{% if g.user.role=='ADMIN' %}<a href="/admin">Kelola</a>{% endif %}
+<span>{{ g.user.username }} ({{ g.user.role }})</span>
+<form method="post" action="/logout" class="sebaris"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Keluar</button></form>{% endif %}
+</header><main>
+{% for m in get_flashed_messages() %}<p class="pesan">{{ m }}</p>{% endfor %}
+{% block isi %}{% endblock %}
+</main></body></html>

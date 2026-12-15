@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block isi %}
+<h1>Kelola pengumuman</h1><p><a href="/admin/tambah">Tambah pengumuman</a></p>
+{% for p in rows %}<article><h2>{{ p.judul }}</h2><small>{{ p.kategori }}, {{ p.dibuat }}</small>
+<p><a href="/admin/ubah/{{ p.id }}">Ubah</a>
+<form method="post" action="/admin/hapus/{{ p.id }}" class="sebaris"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Hapus</button></form></p></article>
+{% else %}<p>Belum ada pengumuman. Tambahkan yang pertama.</p>{% endfor %}
+{% endblock %}

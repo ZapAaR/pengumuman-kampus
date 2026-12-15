@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block isi %}
+<form method="post" class="kotak"><h1>Masuk</h1><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label>Username<input name="username" required></label>
+<label>Password<input type="password" name="password" required></label><button>Masuk</button></form>
+{% endblock %}
